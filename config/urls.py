@@ -4,6 +4,8 @@ from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
 from rest_framework import permissions
 
+from network.views import home
+
 # Схема для Swagger
 schema_view = get_schema_view(
     openapi.Info(
@@ -20,6 +22,7 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path('', home, name='home'),
     path("api/v1/", include("network.urls")),
     # Swagger URLs
     re_path(

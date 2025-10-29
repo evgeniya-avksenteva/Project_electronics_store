@@ -8,6 +8,11 @@ from .models import NetworkNode
 from .serializers import (NetworkNodeCreateUpdateSerializer,
                           NetworkNodeSerializer)
 
+from django.http import HttpResponse
+
+def home(request):
+    return HttpResponse("Добро пожаловать на главную страницу!")
+
 
 class IsActiveEmployee(permissions.BasePermission):
     """
@@ -136,3 +141,5 @@ class NetworkNodeViewSet(viewsets.ModelViewSet):
                 "node": node.name,
             }
         )
+
+
